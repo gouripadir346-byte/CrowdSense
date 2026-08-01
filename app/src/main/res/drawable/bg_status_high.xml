@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- High Crowd Color -->
+    <solid android:color="#D9534F"/>
+
+    <!-- Rounded Badge -->
+    <corners android:radius="20dp"/>
+
+    <!-- Inner Padding -->
+    <padding
+        android:left="14dp"
+        android:top="7dp"
+        android:right="14dp"
+        android:bottom="7dp"/>
+
+</shape>

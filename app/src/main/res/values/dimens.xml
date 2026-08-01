@@ -1,0 +1,7 @@
+<resources>
+
+    <dimen name="radius">24dp</dimen>
+
+    <dimen name="padding">20dp</dimen>
+
+</resources>
