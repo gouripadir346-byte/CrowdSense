@@ -27,7 +27,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Crowd Status"
-            android:textColor="#222222"
+            android:textColor="#27C7A0"
             android:textSize="26sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/imgMap"

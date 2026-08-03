@@ -6,8 +6,6 @@
     android:layout_marginTop="28dp"
     android:orientation="vertical">
 
-    <!-- Title -->
-
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -17,31 +15,13 @@
         android:textSize="24sp"
         android:textStyle="bold" />
 
-    <!-- Categories -->
-
-    <HorizontalScrollView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerCategories"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
-        android:scrollbars="none">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp">
-
-            <include layout="@layout/item_category"/>
-
-            <include layout="@layout/item_category"/>
-
-            <include layout="@layout/item_category"/>
-
-            <include layout="@layout/item_category"/>
-
-        </LinearLayout>
-
-    </HorizontalScrollView>
+        android:clipToPadding="false"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:scrollbars="none"/>
 
 </LinearLayout>

@@ -8,16 +8,14 @@
     android:gravity="center"
     android:orientation="vertical">
 
-    <!-- Circular Icon Background -->
-
-    <com.google.android.material.card.MaterialCardView android:layout_width="72dp"
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="72dp"
         android:layout_height="72dp"
         android:clickable="true"
         android:focusable="true"
-        app:cardBackgroundColor="@color/card"
+        app:cardBackgroundColor="#DDF8EE"
         app:cardCornerRadius="36dp"
-        app:cardElevation="3dp"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
+        app:cardElevation="3dp">
 
         <ImageView
             android:id="@+id/imgCategory"
@@ -25,20 +23,18 @@
             android:layout_height="30dp"
             android:layout_gravity="center"
             android:src="@drawable/ic_flood"
-            app:tint="@color/primary_dark" />
+            app:tint="@color/primary" />
 
     </com.google.android.material.card.MaterialCardView>
-
-    <!-- Category Name -->
 
     <TextView
         android:id="@+id/txtCategory"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="Flood"
+        android:text="canteen"
         android:textColor="@color/text_primary"
         android:textSize="14sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"/>
 
 </LinearLayout>
