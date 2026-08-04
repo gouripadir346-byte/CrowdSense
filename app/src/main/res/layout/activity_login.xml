@@ -48,6 +48,16 @@
             android:padding="16dp"/>
 
         <EditText
+            android:id="@+id/etOTP"
+            android:layout_width="match_parent"
+            android:layout_marginTop="10dp"
+            android:layout_height="56dp"
+            android:hint="OTP"
+            android:inputType="textEmailAddress"
+            android:background="@drawable/bg_edittext"
+            android:padding="16dp"/>
+
+        <EditText
             android:id="@+id/etPassword"
             android:layout_width="match_parent"
             android:layout_height="56dp"
