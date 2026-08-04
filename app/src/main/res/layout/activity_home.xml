@@ -5,7 +5,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7FBFA">
+    android:backgroundTint="@color/soft_purple"
+    >
 
     <ScrollView
         android:layout_width="match_parent"
@@ -18,27 +19,21 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="120dp">
-            <!-- Header -->
-            <include
-                layout="@layout/layout_header_home"/>
 
-            <!-- Search Bar -->
+            <include layout="@layout/layout_header_home"/>
+
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="40dp">
-
-
-            </FrameLayout>
+                android:layout_height="40dp"/>
 
             <include layout="@layout/layout_nearby_card"/>
 
             <include layout="@layout/layout_categories"/>
 
+            <!-- Trending Section -->
             <include layout="@layout/layout_trending"/>
 
             <include layout="@layout/layout_recent_reports"/>
-
-
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -81,6 +76,5 @@
         android:layout_width="match_parent"
         android:layout_height="90dp"
         android:layout_gravity="bottom"/>
-
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

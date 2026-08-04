@@ -13,17 +13,20 @@
         android:layout_height="72dp"
         android:clickable="true"
         android:focusable="true"
-        app:cardBackgroundColor="#DDF8EE"
         app:cardCornerRadius="36dp"
-        app:cardElevation="3dp">
+        app:cardElevation="5dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:strokeColor="#D8D8D8"
+        app:strokeWidth="1dp">
 
         <ImageView
             android:id="@+id/imgCategory"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:layout_gravity="center"
-            android:src="@drawable/ic_flood"
-            app:tint="@color/primary" />
+            android:adjustViewBounds="true"
+            android:scaleType="centerCrop"
+            android:tint="@null" />
 
     </com.google.android.material.card.MaterialCardView>
 
@@ -32,9 +35,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="canteen"
-        android:textColor="@color/text_primary"
+        android:gravity="center"
+        android:maxLines="2"
+        android:text="Category"
+        android:textAlignment="center"
+        android:textColor="@color/dark_purple"
         android:textSize="14sp"
-        android:textStyle="bold"/>
+        android:textStyle="bold" />
 
 </LinearLayout>

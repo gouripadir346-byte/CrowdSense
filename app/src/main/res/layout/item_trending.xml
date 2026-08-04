@@ -6,16 +6,19 @@
     android:layout_width="240dp"
     android:layout_height="300dp"
     android:layout_marginEnd="18dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@android:color/white"
     app:cardCornerRadius="24dp"
-    app:cardElevation="6dp"
-    app:cardBackgroundColor="@color/white">
+    app:cardElevation="6dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Place Image -->
+        <!-- Image -->
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -29,18 +32,18 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
-                android:src="@drawable/banner_forest"/>
+                android:src="@drawable/mitwpu"/>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Place Name -->
+        <!-- College Name -->
 
         <TextView
             android:id="@+id/txtPlaceName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:text="Central Park"
-            android:textColor="@color/text_primary"
+            android:text="MIT-WPU"
+            android:textColor="@color/dark_purple"
             android:textSize="18sp"
             android:textStyle="bold"/>
 
@@ -58,20 +61,20 @@
                 android:layout_width="16dp"
                 android:layout_height="16dp"
                 android:src="@drawable/ic_location"
-                app:tint="@color/primary" />
+                app:tint="@color/dark_purple"/>
 
             <TextView
                 android:id="@+id/txtLocation"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:text="Pune, India"
-                android:textColor="@color/text_secondary"
+                android:text="Kothrud, Pune"
+                android:textColor="@color/dark_purple"
                 android:textSize="13sp"/>
 
         </LinearLayout>
 
-        <!-- Bottom Row -->
+        <!-- Bottom -->
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -81,8 +84,6 @@
             android:layout_marginEnd="16dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
-
-            <!-- Rating -->
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -100,7 +101,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:text="4.8"
-                    android:textColor="@color/text_primary"
+                    android:textColor="@color/dark_purple"
                     android:textStyle="bold"/>
 
             </LinearLayout>
@@ -109,8 +110,6 @@
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1"/>
-
-            <!-- Crowd Status -->
 
             <TextView
                 android:id="@+id/txtCrowd"
@@ -121,7 +120,7 @@
                 android:paddingTop="5dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="5dp"
-                android:text="Low"
+                android:text="Moderate"
                 android:textColor="@android:color/white"
                 android:textStyle="bold"/>
 

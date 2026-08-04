@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@color/soft_purple"
     android:fillViewport="true">
 
     <LinearLayout
@@ -19,7 +19,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Report Crowd"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/dark_purple"
             android:textSize="28sp"
             android:textStyle="bold"/>
 
@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Help others by reporting the current crowd status."
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/dark_purple"
             android:textSize="14sp"/>
 
         <!-- Photo -->
@@ -51,14 +51,14 @@
                     android:layout_width="60dp"
                     android:layout_height="60dp"
                     android:src="@drawable/ic_camera"
-                    app:tint="@color/primary" />
+                    app:tint="@color/soft_purple" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:text="Tap to upload photo"
-                    android:textColor="@color/text_secondary"/>
+                    android:textColor="@color/dark_purple"/>
 
             </LinearLayout>
 
@@ -86,7 +86,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="Crowd Level"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/dark_purple"
             android:textStyle="bold"/>
 
         <RadioGroup
@@ -143,9 +143,9 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:layout_marginTop="28dp"
-            android:background="@color/primary_dark"
             android:text="Submit Report"
             android:textAllCaps="false"
+            android:backgroundTint="@color/dark_purple"
             android:textColor="@android:color/white"
             android:textSize="16sp"/>
 

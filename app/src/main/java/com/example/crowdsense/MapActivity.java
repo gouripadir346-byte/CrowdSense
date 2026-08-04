@@ -66,7 +66,39 @@ public class MapActivity extends AppCompatActivity {
         fusedLocationClient =
                 LocationServices.getFusedLocationProviderClient(this);
 
-        checkPermission();
+        // Check if a place was passed from Trending Places
+        double latitude = getIntent().getDoubleExtra("latitude", 0);
+        double longitude = getIntent().getDoubleExtra("longitude", 0);
+        String placeName = getIntent().getStringExtra("placeName");
+
+        if (latitude != 0 && longitude != 0) {
+            showSelectedLocation(latitude, longitude, placeName);
+        } else {
+            checkPermission();
+        }
+    }
+
+    private void showSelectedLocation(double latitude,
+                                      double longitude,
+                                      String placeName) {
+
+        GeoPoint point = new GeoPoint(latitude, longitude);
+
+        MapController controller =
+                (MapController) mapView.getController();
+
+        controller.setZoom(17.0);
+        controller.setCenter(point);
+
+        Marker marker = new Marker(mapView);
+        marker.setPosition(point);
+        marker.setTitle(placeName);
+        marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+
+        mapView.getOverlays().clear();
+        mapView.getOverlays().add(marker);
+
+        mapView.invalidate();
     }
 
     private void checkPermission() {

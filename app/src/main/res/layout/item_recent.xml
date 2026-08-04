@@ -44,7 +44,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Heavy Crowd"
-                android:textColor="@color/text_primary"
+                android:textColor="@color/dark_purple"
                 android:textSize="18sp"
                 android:textStyle="bold"/>
 
@@ -61,14 +61,14 @@
                     android:layout_width="15dp"
                     android:layout_height="15dp"
                     android:src="@drawable/ic_location"
-                    app:tint="@color/primary" />
+                    app:tint="@color/dark_purple" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
                     android:text="Shivaji Nagar, Pune"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/dark_purple"
                     android:textSize="14sp"/>
 
             </LinearLayout>
@@ -80,7 +80,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="10 mins ago"
-                android:textColor="@color/text_secondary"
+                android:textColor="@color/dark_purple"
                 android:textSize="12sp"
                 android:alpha="0.75"/>
 

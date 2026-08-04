@@ -15,7 +15,7 @@
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:src="@drawable/ic_profile"
-        app:tint="@color/primary_dark" />
+        app:tint="@color/dark_purple" />
 
     <TextView
         android:id="@+id/txtOption"
@@ -24,13 +24,13 @@
         android:layout_marginStart="16dp"
         android:layout_weight="1"
         android:text="Edit Profile"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/dark_purple"
         android:textSize="16sp" />
 
     <ImageView
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:src="@drawable/ic_arrow_right"
-        app:tint="@color/text_secondary" />
+        app:tint="@color/dark_purple" />
 
 </LinearLayout>

@@ -21,41 +21,30 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Trending Places"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/dark_purple"
             android:textSize="24sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="See All"
-            android:textColor="@color/primary"
-            android:textStyle="bold"/>
+            android:textColor="@color/dark_purple"
+            android:textStyle="bold" />
+
     </LinearLayout>
 
-    <!-- Horizontal Cards -->
+    <!-- RecyclerView for Trending Places -->
 
-    <HorizontalScrollView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerTrending"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="320dp"
         android:layout_marginTop="18dp"
-        android:scrollbars="none">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp">
-
-            <include layout="@layout/item_trending"/>
-
-            <include layout="@layout/item_trending"/>
-
-            <include layout="@layout/item_trending"/>
-
-        </LinearLayout>
-
-    </HorizontalScrollView>
+        android:clipToPadding="false"
+        android:nestedScrollingEnabled="false"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:scrollbars="horizontal" />
 
 </LinearLayout>

@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:text="Categories"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/dark_purple"
         android:textSize="24sp"
         android:textStyle="bold" />
 

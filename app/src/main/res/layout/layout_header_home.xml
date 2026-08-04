@@ -51,7 +51,7 @@
         android:src="@drawable/ic_notification"
         android:scaleType="centerInside"
         android:contentDescription="Notifications"
-        app:tint="@color/primary_dark" />
+        app:tint="@color/dark_purple" />
 
     <!-- Welcome Text -->
 
@@ -95,12 +95,13 @@
         android:layout_marginBottom="0dp"
         app:cardCornerRadius="32dp"
         app:cardElevation="12dp">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:backgroundTint="@color/card"
+            android:background="@color/white"
             android:paddingStart="18dp"
             android:paddingEnd="10dp">
 
@@ -108,7 +109,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_search"
-                app:tint="#4D6825" />
+                app:tint="@color/dark_purple" />
 
             <EditText
                 android:layout_width="0dp"
@@ -118,7 +119,7 @@
                 android:background="@null"
                 android:hint="Search places..."
                 android:inputType="text"
-                android:textColor="#222222"
+                android:textColor="@color/soft_purple"
                 android:textColorHint="#9E9E9E"/>
 
             <ImageButton

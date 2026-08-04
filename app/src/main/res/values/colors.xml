@@ -1,18 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <color name="primary">#6B8E23</color>
-    <color name="primary_dark">#4D6825</color>
+    <!-- Soft Purple -->
+    <color name="soft_purple">#C4C3E3</color>
 
-    <color name="accent">#F5C76A</color>
+    <!-- Dark Purple -->
+    <color name="dark_purple">#504E76</color>
 
-    <color name="background">#F9F7F2</color>
+    <!-- Light Beige -->
+    <color name="light_beige">#FDF8E2</color>
 
-    <color name="card">#EEF4DD</color>
+    <!-- Soft Light Green -->
+    <color name="soft_green">#A3B565</color>
 
-    <color name="text_primary">#2F2F2F</color>
-    <color name="text_secondary">#7A7A7A</color>
+    <!-- Light Orange -->
+    <color name="light_orange">#FCDD9D</color>
 
+    <!-- Bright Orange -->
+    <color name="bright_orange">#F1642E</color>
     <color name="white">#FFFFFF</color>
-    <color name="BLue">#3F51B5</color>
+
 
 </resources>

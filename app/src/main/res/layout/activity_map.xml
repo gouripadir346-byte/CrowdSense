@@ -33,7 +33,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@drawable/ic_search"
-                app:tint="@color/text_secondary" />
+                app:tint="@color/dark_purple" />
 
             <EditText
                 android:id="@+id/etSearch"
@@ -43,14 +43,14 @@
                 android:background="@null"
                 android:hint="Search location"
                 android:paddingStart="12dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"/>
+                android:textColor="@color/soft_purple"
+                android:textColorHint="@color/soft_purple"/>
 
             <ImageView
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@drawable/ic_filter"
-                app:tint="@color/primary" />
+                app:tint="@color/dark_purple" />
 
         </LinearLayout>
 
@@ -64,10 +64,10 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="20dp"
-        android:layout_marginBottom="100dp"
+        android:layout_marginBottom="90dp"
         android:src="@drawable/ic_location"
         android:tint="@android:color/white"
-        app:backgroundTint="@color/primary"/>
+        app:backgroundTint="@color/soft_purple"/>
 
     <!-- Report Crowd -->
 
@@ -79,6 +79,6 @@
         android:layout_marginBottom="90dp"
         android:src="@drawable/ic_add"
         android:tint="@android:color/white"
-        app:backgroundTint="@color/primary"/>
+        app:backgroundTint="@color/soft_purple"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
