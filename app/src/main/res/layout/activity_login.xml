@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:text="Login to CrowdSense"
             android:textSize="16sp"
-            android:textColor="@color/light_beige"
+            android:textColor="@color/dark_purple"
             android:layout_marginBottom="30dp"/>
 
         <EditText
@@ -47,15 +47,7 @@
             android:background="@drawable/bg_edittext"
             android:padding="16dp"/>
 
-        <EditText
-            android:id="@+id/etOTP"
-            android:layout_width="match_parent"
-            android:layout_marginTop="10dp"
-            android:layout_height="56dp"
-            android:hint="OTP"
-            android:inputType="textEmailAddress"
-            android:background="@drawable/bg_edittext"
-            android:padding="16dp"/>
+
 
         <EditText
             android:id="@+id/etPassword"
@@ -73,10 +65,10 @@
             android:layout_height="56dp"
             android:layout_marginTop="24dp"
             android:text="LOGIN"
-            android:textColor="@color/soft_purple"
+            android:textColor="@color/white"
             android:textStyle="bold"
-            android:backgroundTint="@color/dark_purple"
-/>
+            android:backgroundTint="@color/dark_purple"/>
+
         <TextView
             android:id="@+id/tvRegister"
             android:layout_width="wrap_content"

@@ -8,12 +8,16 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -22,7 +26,7 @@ public class LoginActivity extends AppCompatActivity {
     private TextView tvRegister;
 
     private FirebaseAuth auth;
-    private FirebaseFirestore firestore;
+    private DatabaseReference databaseReference;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,11 +34,11 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         auth = FirebaseAuth.getInstance();
-        firestore = FirebaseFirestore.getInstance();
+
+        databaseReference = FirebaseDatabase.getInstance().getReference("Users");
 
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
-
         btnLogin = findViewById(R.id.btnLogin);
         tvRegister = findViewById(R.id.tvRegister);
 
@@ -52,13 +56,13 @@ public class LoginActivity extends AppCompatActivity {
         String password = etPassword.getText().toString().trim();
 
         if (TextUtils.isEmpty(email)) {
-            etEmail.setError("Enter email");
+            etEmail.setError("Enter Email");
             etEmail.requestFocus();
             return;
         }
 
         if (TextUtils.isEmpty(password)) {
-            etPassword.setError("Enter password");
+            etPassword.setError("Enter Password");
             etPassword.requestFocus();
             return;
         }
@@ -72,49 +76,53 @@ public class LoginActivity extends AppCompatActivity {
 
                         String uid = auth.getCurrentUser().getUid();
 
-                        firestore.collection("users")
-                                .document(uid)
-                                .get()
-                                .addOnSuccessListener(documentSnapshot -> {
+                        databaseReference.child(uid)
+                                .addListenerForSingleValueEvent(new ValueEventListener() {
+                                    @Override
+                                    public void onDataChange(@NonNull DataSnapshot snapshot) {
 
-                                    if (documentSnapshot.exists()) {
+                                        if (snapshot.exists()) {
 
-                                        String name = documentSnapshot.getString("name");
-                                        String emailId = documentSnapshot.getString("email");
+                                            String name = snapshot.child("name").getValue(String.class);
+                                            String emailId = snapshot.child("email").getValue(String.class);
 
-                                        SharedPreferences preferences =
-                                                getSharedPreferences("CrowdSense", MODE_PRIVATE);
+                                            SharedPreferences preferences =
+                                                    getSharedPreferences("CrowdSense", MODE_PRIVATE);
 
-                                        SharedPreferences.Editor editor = preferences.edit();
-                                        editor.putString("uid", uid);
-                                        editor.putString("name", name);
-                                        editor.putString("email", emailId);
-                                        editor.apply();
+                                            SharedPreferences.Editor editor = preferences.edit();
+                                            editor.putString("uid", uid);
+                                            editor.putString("name", name);
+                                            editor.putString("email", emailId);
 
-                                        Toast.makeText(LoginActivity.this,
-                                                "Login Successful",
-                                                Toast.LENGTH_SHORT).show();
+                                            editor.apply();
 
-                                        Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
-                                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                                        startActivity(intent);
-                                    } else {
+                                            Toast.makeText(LoginActivity.this,
+                                                    "Login Successful",
+                                                    Toast.LENGTH_SHORT).show();
+
+                                            Intent intent = new Intent(LoginActivity.this, OtpVerification.class);
+                                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                            startActivity(intent);
+
+                                        } else {
+
+                                            btnLogin.setEnabled(true);
+
+                                            Toast.makeText(LoginActivity.this,
+                                                    "User data not found in Realtime Database",
+                                                    Toast.LENGTH_LONG).show();
+                                        }
+                                    }
+
+                                    @Override
+                                    public void onCancelled(@NonNull DatabaseError error) {
 
                                         btnLogin.setEnabled(true);
 
                                         Toast.makeText(LoginActivity.this,
-                                                "User data not found",
-                                                Toast.LENGTH_SHORT).show();
+                                                error.getMessage(),
+                                                Toast.LENGTH_LONG).show();
                                     }
-
-                                })
-                                .addOnFailureListener(e -> {
-
-                                    btnLogin.setEnabled(true);
-
-                                    Toast.makeText(LoginActivity.this,
-                                            e.getMessage(),
-                                            Toast.LENGTH_LONG).show();
                                 });
 
                     } else {
@@ -125,7 +133,6 @@ public class LoginActivity extends AppCompatActivity {
                                 task.getException().getMessage(),
                                 Toast.LENGTH_LONG).show();
                     }
-
                 });
     }
 }

@@ -6,57 +6,114 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- ========================= -->
     <!-- OpenStreetMap -->
+    <!-- ========================= -->
 
     <org.osmdroid.views.MapView
         android:id="@+id/map"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent" />
 
-    <!-- Top Search Bar -->
 
-    <androidx.cardview.widget.CardView
+    <!-- ========================= -->
+    <!-- Top Bar -->
+    <!-- ========================= -->
+
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_margin="18dp"
-        app:cardCornerRadius="28dp"
-        app:cardElevation="6dp">
+        android:layout_height="70dp"
+        android:layout_gravity="top"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="18dp">
 
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_search"
-                app:tint="@color/dark_purple" />
+        <!-- ========================= -->
+        <!-- Back Button -->
+        <!-- ========================= -->
 
-            <EditText
-                android:id="@+id/etSearch"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:background="@null"
-                android:hint="Search location"
-                android:paddingStart="12dp"
-                android:textColor="@color/soft_purple"
-                android:textColorHint="@color/soft_purple"/>
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Back"
+            android:focusable="true"
+            android:padding="12dp"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="@color/dark_purple" />
 
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_filter"
-                app:tint="@color/dark_purple" />
 
-        </LinearLayout>
+        <!-- ========================= -->
+        <!-- Search Bar -->
+        <!-- ========================= -->
 
-    </androidx.cardview.widget.CardView>
+        <androidx.cardview.widget.CardView
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            app:cardCornerRadius="28dp"
+            app:cardElevation="6dp">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+
+                <!-- Search Icon -->
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="Search"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/dark_purple" />
+
+
+                <!-- Search Text -->
+
+                <EditText
+                    android:id="@+id/etSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Search location"
+                    android:inputType="text"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="8dp"
+                    android:textColor="@color/soft_purple"
+                    android:textColorHint="@color/soft_purple" />
+
+
+                <!-- Filter Icon -->
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="Filter"
+                    android:src="@drawable/ic_filter"
+                    app:tint="@color/dark_purple" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+
+    <!-- ========================= -->
     <!-- Current Location -->
+    <!-- ========================= -->
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabLocation"
@@ -65,11 +122,15 @@
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="90dp"
+        android:contentDescription="Current location"
         android:src="@drawable/ic_location"
         android:tint="@android:color/white"
-        app:backgroundTint="@color/soft_purple"/>
+        app:backgroundTint="@color/soft_purple" />
 
+
+    <!-- ========================= -->
     <!-- Report Crowd -->
+    <!-- ========================= -->
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabReport"
@@ -77,8 +138,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
         android:layout_marginBottom="90dp"
+        android:contentDescription="Report crowd"
         android:src="@drawable/ic_add"
         android:tint="@android:color/white"
-        app:backgroundTint="@color/soft_purple"/>
+        app:backgroundTint="@color/soft_purple" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

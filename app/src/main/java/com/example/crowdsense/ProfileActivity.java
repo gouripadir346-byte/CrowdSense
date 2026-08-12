@@ -3,6 +3,7 @@ package com.example.crowdsense;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,6 +17,7 @@ public class ProfileActivity extends AppCompatActivity {
 
     private TextView txtUserName, txtEmail;
     private Button btnLogout;
+    private ImageView btnBack;
 
     private FirebaseAuth auth;
     private FirebaseFirestore firestore;
@@ -23,30 +25,92 @@ public class ProfileActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_profile);
 
+        // ==========================
         // Initialize Views
+        // ==========================
+
+        btnBack = findViewById(R.id.btnBack);
+
         txtUserName = findViewById(R.id.txtUserName);
         txtEmail = findViewById(R.id.txtEmail);
         btnLogout = findViewById(R.id.btnLogout);
 
-        // Initialize Firebase
+        // ==========================
+        // Back Button
+        // ==========================
+
+        btnBack.setOnClickListener(v -> goToHome());
+
+        // ==========================
+        // Firebase
+        // ==========================
+
         auth = FirebaseAuth.getInstance();
         firestore = FirebaseFirestore.getInstance();
 
+        // ==========================
         // Load User Data
+        // ==========================
+
         loadUserProfile();
 
-        // Logout Button
+        // ==========================
+        // Logout
+        // ==========================
+
         btnLogout.setOnClickListener(v -> logoutUser());
     }
 
+    // =====================================================
+    // Go Back To Home
+    // =====================================================
+
+    private void goToHome() {
+
+        Intent intent = new Intent(
+                ProfileActivity.this,
+                HomeActivity.class
+        );
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+        );
+
+        startActivity(intent);
+        finish();
+    }
+
+    // =====================================================
+    // Android Back Button
+    // =====================================================
+
+    @Override
+    public void onBackPressed() {
+        goToHome();
+    }
+
+    // =====================================================
+    // Load User Profile
+    // =====================================================
+
     private void loadUserProfile() {
 
-        FirebaseUser currentUser = auth.getCurrentUser();
+        FirebaseUser currentUser =
+                auth.getCurrentUser();
 
         if (currentUser == null) {
-            startActivity(new Intent(ProfileActivity.this, LoginActivity.class));
+
+            startActivity(
+                    new Intent(
+                            ProfileActivity.this,
+                            LoginActivity.class
+                    )
+            );
+
             finish();
             return;
         }
@@ -60,8 +124,11 @@ public class ProfileActivity extends AppCompatActivity {
 
                     if (documentSnapshot.exists()) {
 
-                        String name = documentSnapshot.getString("name");
-                        String email = documentSnapshot.getString("email");
+                        String name =
+                                documentSnapshot.getString("name");
+
+                        String email =
+                                documentSnapshot.getString("email");
 
                         if (name != null) {
                             txtUserName.setText(name);
@@ -74,23 +141,41 @@ public class ProfileActivity extends AppCompatActivity {
                     } else {
 
                         txtUserName.setText("User");
-                        txtEmail.setText(currentUser.getEmail());
 
+                        if (currentUser.getEmail() != null) {
+                            txtEmail.setText(
+                                    currentUser.getEmail()
+                            );
+                        }
                     }
-
                 })
                 .addOnFailureListener(e ->
-                        Toast.makeText(ProfileActivity.this,
+                        Toast.makeText(
+                                ProfileActivity.this,
                                 "Failed to load profile",
-                                Toast.LENGTH_SHORT).show());
+                                Toast.LENGTH_SHORT
+                        ).show()
+                );
     }
+
+    // =====================================================
+    // Logout
+    // =====================================================
 
     private void logoutUser() {
 
         auth.signOut();
 
-        Intent intent = new Intent(ProfileActivity.this, LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        Intent intent =
+                new Intent(
+                        ProfileActivity.this,
+                        LoginActivity.class
+                );
+
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK |
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
 
         startActivity(intent);
         finish();

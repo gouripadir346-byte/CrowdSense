@@ -5,8 +5,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:backgroundTint="@color/soft_purple"
-    >
+    android:background="@color/white">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -20,61 +19,131 @@
             android:orientation="vertical"
             android:paddingBottom="120dp">
 
-            <include layout="@layout/layout_header_home"/>
+            <!-- ========================= -->
+            <!-- Header -->
+            <!-- ========================= -->
+
+            <include
+                layout="@layout/layout_header_home" />
+
+            <!-- Space below header/search -->
 
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="40dp"/>
+                android:layout_height="40dp" />
 
-            <include layout="@layout/layout_nearby_card"/>
+            <!-- ========================= -->
+            <!-- Nearby Crowd -->
+            <!-- ========================= -->
 
-            <include layout="@layout/layout_categories"/>
+            <include
+                layout="@layout/layout_nearby_card" />
 
-            <!-- Trending Section -->
-            <include layout="@layout/layout_trending"/>
+            <!-- ========================= -->
+            <!-- Categories -->
+            <!-- ========================= -->
 
-            <include layout="@layout/layout_recent_reports"/>
+            <include
+                layout="@layout/layout_categories" />
+
+            <!-- ========================= -->
+            <!-- Trending Colleges -->
+            <!-- ========================= -->
+
+            <include
+                layout="@layout/layout_trending" />
+
+            <!-- ========================= -->
+            <!-- LIVE COLLEGE CROWD -->
+            <!-- ========================= -->
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp">
+                android:layout_marginTop="28dp"
+                android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="0dp"
+                <!-- Section Heading -->
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Recent Reports"
-                    android:textStyle="bold"
-                    android:textSize="22sp"
-                    android:textColor="#222"/>
+                    android:gravity="center_vertical"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp">
 
-                <TextView
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Live College Crowd"
+                        android:textColor="@color/dark_purple"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtSeeAllCrowd"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="See All"
+                        android:textColor="@color/dark_purple"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- Live monitoring indicator -->
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="See All"
-                    android:textColor="#27C7A0"/>
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_status_low" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Live crowd monitoring"
+                        android:textColor="@color/dark_purple"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+
+                <!-- ========================= -->
+                <!-- Crowd Places -->
+                <!-- ========================= -->
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerCollegeCrowd"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp" />
 
             </LinearLayout>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerRecent"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false"/>
 
         </LinearLayout>
 
     </ScrollView>
 
+    <!-- ========================= -->
+    <!-- Bottom Navigation -->
+    <!-- ========================= -->
+
     <include
         layout="@layout/bottom_navigation"
         android:layout_width="match_parent"
         android:layout_height="90dp"
-        android:layout_gravity="bottom"/>
+        android:layout_gravity="bottom" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

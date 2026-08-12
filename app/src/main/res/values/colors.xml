@@ -19,6 +19,23 @@
     <!-- Bright Orange -->
     <color name="bright_orange">#F1642E</color>
     <color name="white">#FFFFFF</color>
+    <color name="primary">#6B8E23</color>
+    <color name="primary_dark">#4D6825</color>
+
+    <color name="accent">#F5C76A</color>
+
+    <color name="background">#F9F7F2</color>
+
+    <color name="card">#EEF4DD</color>
+
+    <color name="text_primary">#2F2F2F</color>
+    <color name="text_secondary">#7A7A7A</color>
+
+
+    <color name="BLue">#3F51B5</color>
+
+
 
 
 </resources>
+
