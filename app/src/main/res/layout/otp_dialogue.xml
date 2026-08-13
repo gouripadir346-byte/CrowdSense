@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="300dp"
     android:layout_height="300dp"
+    android:layout_gravity="center"
 
     android:fillViewport="true"
     android:background="@color/soft_purple">
@@ -11,6 +12,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center_horizontal"
+
         android:padding="24dp">
 
 

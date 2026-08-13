@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "515237253950",
+    "firebase_url": "https://crowdsense-86dae-default-rtdb.firebaseio.com",
+    "project_id": "crowdsense-86dae",
+    "storage_bucket": "crowdsense-86dae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:515237253950:android:72066bdda39dbf33e0526f",
+        "android_client_info": {
+          "package_name": "com.example.crowdsense"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCy2p80fV-kNggr-2jd-D4TEG3U3J4jlao"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
